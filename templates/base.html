@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Sports Fixture API</title>
+  <style>
+    body{font-family:Arial, sans-serif; margin:20px;}
+    header{margin-bottom:14px; display:flex; gap:12px; align-items:center;}
+    table{border-collapse:collapse; width:100%;}
+    th, td{border:1px solid #ddd; padding:8px; text-align:left;}
+    th{background:#f4f4f4;}
+    .grid{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+    .card{border:1px solid #ddd; border-radius:8px; padding:12px;}
+    small{color:#777;}
+    a.button{border:1px solid #333; padding:4px 8px; text-decoration:none; border-radius:6px;}
+    form {max-width: 360px;}
+    input[type=text], input[type=password]{width:100%; padding:8px; margin:6px 0; border:1px solid #ccc; border-radius:4px;}
+    input[type=submit]{padding:8px 12px; border:1px solid #333; background:#fff; border-radius:6px; cursor:pointer;}
+  </style>
+</head>
+<body>
+  <header>
+    <h2 style="margin:0;">Sports Fixture API</h2>
+    <small>(basic HTML · backend 85%)</small>
+    <div style="margin-left:auto;">
+      {% if request.user.is_authenticated %}
+        <span>Hi, {{ request.user.username }}</span>
+        <a class="button" href="{% url 'logout' %}">Logout</a>
+        <a class="button" href="/admin/">Admin</a>
+      {% else %}
+        <a class="button" href="{% url 'login' %}">Login</a>
+      {% endif %}
+    </div>
+  </header>
+  {% block content %}{% endblock %}
+</body>
+</html>

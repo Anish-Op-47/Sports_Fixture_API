@@ -1,0 +1,14 @@
+# Ignore unwanted files 
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+env/
+db.sqlite3
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+

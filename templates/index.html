@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="grid">
+  <div class="card">
+    <h3>Live Matches</h3>
+    {% if live %}
+    <table>
+      <tr><th>League</th><th>Fixture</th><th>Minute</th><th>Score</th></tr>
+      {% for m in live %}
+        <tr>
+          <td>{{ m.league.name }}</td>
+          <td>{{ m.home_team.name }} vs {{ m.away_team.name }}</td>
+          <td>{{ m.matchscore.minute|default:"-" }}</td>
+          <td>{{ m.matchscore.home_score }} - {{ m.matchscore.away_score }}</td>
+        </tr>
+      {% endfor %}
+    </table>
+    {% else %}<p>No live matches.</p>{% endif %}
+  </div>
+  <div class="card">
+    <h3>Today</h3>
+    {% if today %}
+    <table>
+      <tr><th>League</th><th>Fixture</th><th>Kickoff</th><th>Status</th></tr>
+      {% for m in today %}
+        <tr>
+          <td>{{ m.league.name }}</td>
+          <td>{{ m.home_team.name }} vs {{ m.away_team.name }}</td>
+          <td>{{ m.kickoff_at }}</td>
+          <td>{{ m.status }}</td>
+        </tr>
+      {% endfor %}
+    </table>
+    {% else %}<p>No fixtures today.</p>{% endif %}
+  </div>
+</div>
+<p><small>REST endpoints: <code>/api/sports/matches/today/</code>, <code>/api/sports/matches/live/</code>, <code>/api/sports/analytics/</code></small></p>
+{% endblock %}
